@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietinBank Auto Start</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f6f8;
+    }
+    iframe {
+      width: 100%;
+      height: 90vh;
+      border: none;
+      border-radius: 8px;
+    }
+    .message {
+      margin-bottom: 10px;
+      color: #005993;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="message">Đang tải biểu mẫu ưu tiên của VietinBank...</div>
+  <iframe id="vietinFrame" src="https://www.vietinbank.vn/khach-hang-uu-tien/tin-tuc-khcn/vietinbank-ra-mat-bo-dac-quyen-uu-tien-moi-nang-tam-trai-nghiem-khang-dinh-vi-the-20250611081315-02-html?utm_source=Google&utm_medium=GSN&utm_campaign=khut&utm_content=06_19&gad_source=1&gad_campaignid=22810021375&gbraid=0AAAAA_TxjZ6uvh4CZZSYhGaiVehqgN-VJ&gclid=CjwKCAjw04HIBhB8EiwA8jGNbf7nOivVHAJ4rIjWsJRTUPbEB4tadQTQsKEt-Kg2ygeYLpdEx9PWGxoCZgUQAvD_BwE"></iframe>
+
+  <script>
+    // Wait for iframe to load, then try to click the button inside
+    document.getElementById("vietinFrame").addEventListener("load", () => {
+      try {
+        const iframe = document.getElementById("vietinFrame").contentWindow.document;
+        const button = iframe.querySelector(".btn-start");
+        if (button) {
+          button.click();
+          console.log("Auto-clicked the Start button.");
+        } else {
+          console.warn("Start button not found yet.");
+        }
+      } catch (error) {
+        console.warn("Cannot access iframe content (cross-origin restriction).");
+        // If VietinBank blocks iframe embedding (likely), redirect user directly instead:
+        window.location.href = "https://www.vietinbank.vn/khach-hang-uu-tien/tin-tuc-khcn/vietinbank-ra-mat-bo-dac-quyen-uu-tien-moi-nang-tam-trai-nghiem-khang-dinh-vi-the-20250611081315-02-html";
+      }
+    });
+  </script>
+</body>
+</html>
